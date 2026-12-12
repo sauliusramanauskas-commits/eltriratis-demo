@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Tadpole – elektrinis ateities triratis</title>
+<style>
+:root{--bg:#0d0f12;--card:#161a20;--line:#2a313b;--tx:#eef1f5;--mut:#9aa4b1;--ac:#3b82f6;--ac2:#f5b301}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--ac)}header{position:sticky;top:0;z-index:5;background:rgba(13,15,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{max-width:1200px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 20px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:0;letter-spacing:.08em}.demoBadge{margin-right:auto;background:var(--ac2);color:#111;font-weight:700;font-size:12px;letter-spacing:.04em;border-radius:999px;padding:3px 10px;white-space:nowrap}
+nav a{color:var(--mut);text-decoration:none;font-size:14px}nav a:hover{color:var(--tx)}
+main{max-width:1200px;margin:auto;padding:0 20px 60px}section{padding:48px 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:24px 0 12px}h2{font-size:28px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 22px}
+.hero img,.img{width:100%;border-radius:16px;display:block;border:1px solid var(--line)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.m .v{font-size:24px;font-weight:650}.m .l{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500}
+tr.hl td{background:rgba(59,130,246,.09)}.tw{overflow-x:auto}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.seg button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}
+.seg button.on{background:var(--ac);border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 10px;font-size:16px}label.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:14px;cursor:pointer}label.opt.dis{opacity:.4;cursor:not-allowed}
+select{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit}
+input[type=range]{width:100%;accent-color:var(--ac)}.lbl{color:var(--mut);font-size:14px;margin-top:12px}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.bar .n{width:150px;flex:none}.bar .t{flex:1;background:#1f252d;border-radius:6px;height:22px;overflow:hidden}.bar .f{height:100%;background:var(--ac)}.bar .f.o{background:#6b7280}.bar .d{width:110px;text-align:right;flex:none}
+.note{background:rgba(245,179,1,.08);border:1px solid rgba(245,179,1,.35);border-radius:12px;padding:14px;font-size:14px;margin-top:14px}
+.small{color:var(--mut);font-size:13px}.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;margin-right:8px}.btn.q{background:var(--card);border:1px solid var(--line)}
+svg text{fill:var(--mut);font-size:12px}footer{max-width:1200px;margin:auto;padding:24px 20px;color:var(--mut);font-size:13px}
+
+input[type=text],input[type=email],textarea{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.rm{padding:5px 12px;font-size:13px;margin:0}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;cursor:pointer}
+.ph{border:1px dashed var(--ac2);border-radius:12px;padding:14px;font-size:14px;margin:12px 0;background:rgba(245,179,1,.05)}.ph b{color:var(--ac2)}
+.demo{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.4);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+.err{color:#f87171;font-size:13px;margin:6px 0}.ok{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.4);border-radius:14px;padding:16px;margin-top:14px}
+td.r,th.r{text-align:right;white-space:nowrap}
+
+#gongBar{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(22,26,32,.94);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:0 8px 28px rgba(0,0,0,.45);backdrop-filter:blur(10px);max-width:calc(100vw - 32px);font-size:13px}
+#gongBar button{background:#1f252d;color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
+#gongBar button.on{border-color:var(--ac);color:#fff}
+#gongBar .gb-lbl{color:var(--mut);letter-spacing:.02em}
+#gongVol{width:92px;accent-color:var(--ac2)}
+@media (max-width:520px){#gongBar{left:10px;right:10px;bottom:10px;justify-content:center}}
+</style></head><body>
+<header><nav><b>TADPOLE</b><span class="demoBadge">DEMO · preliminarūs duomenys</span><a href="#gama">Modeliai</a><a href="#konfig">Konfigūratorius</a><a href="#krepselis">Krepšelis <span id="navCnt"></span></a><a href="#rida">Rida</a><a href="#technika">Technika</a><a href="#draudimas">Draudimas</a></nav></header>
+<main>
+<section class="hero" id="vizija">
+<h1>Elektrinis ateities triratis</h1>
+<p class="sub">Vienas futuristinis lašo formos dizainas su pilnai dengtais aerodinaminiais ratais ir penki galios lygiai – nuo modelio be teisių iki L4 AI Pilot flagmano. Sukurta Palangoje.</p>
+<img src="assets/hero-tadpole.png" alt="Futuristinis tadpole elektrinis triratis prie Baltijos kopų">
+<div class="metrics">
+<div class="m"><div class="v">5 modeliai</div><div class="l">Vienas dizainas, nuo 4 790 € su PVM</div></div>
+<div class="m"><div class="v">Cd·A 0,22–0,26</div><div class="l">Pilnai dengti ratai – standartas</div></div>
+<div class="m"><div class="v">300+ km</div><div class="l">Rida su Ultra-Range (Urban 80 – 311 km)</div></div>
+<div class="m"><div class="v">Be teisių → L4</div><div class="l">Nuo EPAC iki AI Pilot (NVIDIA DGX Spark)</div></div>
+</div>
+<p>„Tadpole“ – atvirkštinis elektrinis triratis: du vairuojami ratai priekyje ir platus 180/55-17 motociklinis ratas gale su tylia Gates diržine pavara. Lašo formos kompozitinis kėbulas su naikintuvo tipo kupolu išspaudžia maksimaliai kilometrų iš kiekvienos kWh.</p>
+</section>
+
+<section id="gama"><h2>5 modelių gama</h2><p class="sub">Rida – realus įvertis maršrutiniu greičiu (koef. 0,80). Kainos su 21 % PVM.</p>
+<div class="seg" id="cmpSeg"></div><div id="cmpBars"></div>
+<div class="tw"><table id="lineup"></table></div>
+<p class="small">*Max rida – su didžiausiu baterijos moduliu (Zero / Free: +3,6 kWh, kiti: +7,2 kWh), Regen Pro ir Eco-Cruise.</p>
+<div class="tw"><table id="lic"></table></div>
+</section>
+
+<section id="konfig"><h2>Konfigūratorius</h2><p class="sub">Pasirink modelį, spalvą ir priedus – kaina, rida, teisės ir draudimas perskaičiuojami iškart.</p>
+<div class="seg" id="cfgModel"></div>
+<div class="grid"><div><div class="lbl">Kėbulo spalva</div><select id="cfgColor"></select></div><div><div class="lbl">Baterijos modulis</div><select id="cfgBat"></select></div></div>
+<div class="grid" id="cfgOpts" style="margin-top:16px"></div>
+<p><button class="btn" id="maxBtn">Maksimalios ridos rinkinys</button><button class="btn q" id="rstBtn">Atstatyti</button></p>
+<p><button class="btn" id="reserveBtn">Pridėti į krepšelį / Rezervuoti</button></p><p class="small" id="reserveNote"></p><div id="addedMsg" class="demo" style="display:none"></div>
+<div class="metrics" id="cfgMetrics"></div><div class="card" style="margin-top:14px" id="cfgProps"></div><div id="aiNote"></div>
+<p class="small">Skaičiai orientaciniai. Draudimas – modelio prielaida, ne draudiko pasiūlymas; su AI Pilot KASKO +25 %.</p>
+</section>
+
+<section id="krepselis"><h2>Krepšelis ir išankstinė rezervacija</h2>
+<p class="sub">Parduotuvės konfigūratorius veikia išankstinės rezervacijos principu: internetu nemokama niekas, jokių mokėjimo ar kortelės duomenų neprašome.</p>
+<div class="demo"><b>Demo režimas.</b> Tai vietinė peržiūra: rezervacija niekur nesiunčiama ir nesaugoma, kol nepasirinktas prekės ženklas ir neįregistruota MB. 35 % avansas mokamas tik vėliau, kai gamyba patvirtinta ir pasirašyta sutartis; 65 % likutis – pristatant.</div>
+<div id="cartBox"></div>
+<h3 style="margin-top:28px">Išankstinės rezervacijos informacija</h3>
+<div class="ph"><b>DEMO režimas:</b> čia pateikiama preliminari konfigūracijos ir išankstinės rezervacijos sąlygų peržiūra. Galutiniai įmonės (MB) rekvizitai, sutarties sąlygos ir grąžinimo tvarka bus paskelbti pradėjus oficialius užsakymus.</div>
+<div class="ph"><b>Individualiai sukonfigūruota prekė:</b> kadangi triratis gaminamas pagal jūsų pasirinktą konfigūraciją, jam gali būti taikomos kitokios atsisakymo ir grąžinimo sąlygos nei standartinei prekei. Tikslios sąlygos bus pateiktos sutartyje prieš oficialius užsakymus.</div>
+<div class="ph"><b>Pardavėjas:</b> įmonės rekvizitai bus paskelbti pradėjus oficialius užsakymus.</div>
+<div id="formBox">
+<h3 style="margin-top:28px">Išankstinės rezervacijos forma</h3>
+<p class="small">Reikia tik kontaktų. Mokėjimo, kortelės, slaptažodžių ar asmens dokumentų duomenų neprašome.</p>
+<div class="grid">
+<div><div class="lbl">Vardas ir pavardė (privaloma)</div><input type="text" id="fName" maxlength="120" placeholder="Vardenis Pavardenis" autocomplete="off"></div>
+<div><div class="lbl">El. paštas (privaloma)</div><input type="email" id="fEmail" maxlength="254" placeholder="vardas@pastas.lt" autocomplete="off"></div>
+<div><div class="lbl">Telefonas (nebūtina)</div><input type="tel" id="fPhone" maxlength="30" placeholder="+370 ..." autocomplete="off"></div>
+<div><div class="lbl">Miestas (nebūtina)</div><input type="text" id="fCity" maxlength="80" placeholder="Palanga" autocomplete="off"></div></div>
+<div class="lbl">Komentaras (nebūtina)</div><textarea id="fNote" maxlength="1000" rows="3" placeholder="Pageidavimai, pristatymo laikas, klausimai"></textarea>
+<label class="chk"><input type="checkbox" id="cGdpr"><span>Sutinku, kad mano vardas ir kontaktai būtų tvarkomi išankstinei rezervacijai pagal Privatumo politiką (BDAR). <b>Privaloma.</b></span></label>
+<label class="chk"><input type="checkbox" id="cTerms"><span>Susipažinau ir sutinku su išankstinės rezervacijos sąlygomis bei žinau, kad 14 d. atsisakymo teisė netaikoma individualiai sukonfigūruotai prekei. <b>Privaloma.</b></span></label>
+<p><button class="btn" id="submitBtn" disabled>Pateikti išankstinę rezervaciją (demo)</button></p><div class="err" id="missing"></div>
+</div>
+<div id="receipt"></div>
+</section>
+
+<section id="rida"><h2>Ridos ir greičio skaičiuoklė</h2><p class="sub">Aerodinaminė galia auga su greičio kubu – dengti ratai labiausiai atsiperka važiuojant greitai.</p>
+<div class="grid"><div><div class="lbl">Modelis</div><select id="rModel"></select></div><div><div class="lbl">Baterija</div><select id="rBat"></select></div></div>
+<div class="lbl" id="vLbl"></div><input type="range" id="rV" step="1">
+<div class="lbl" id="cLbl"></div><input type="range" id="rC" min="0.22" max="0.26" step="0.01">
+<div class="seg" id="rW"></div><div class="seg" id="rT"></div>
+<p id="rTxt"></p><div class="card"><svg id="chart" viewBox="0 0 800 300" width="100%"></svg><div class="small"><span style="color:var(--ac)">■</span> Aerodinaminis kėbulas &nbsp; <span style="color:#6b7280">■</span> Atviras triratis, Cd·A 0,80</div></div>
+<p class="small">Modelis: ρ 1,2 kg/m³, Crr 0,009 (lietus ir žiema didina), vairuotojas 85 kg, naudojama 92 % talpos, koef. 0,80; oras ir reljefas dauginami papildomai. Projekto dokumente konservatyvesnis Sport A1 įvertis – 127 km esant 90 km/h.</p>
+</section>
+
+<section id="technika"><h2>Techninė architektūra ir brėžiniai</h2><p class="sub">Visio brėžiniai, Rev. A (2026-12-12). Ankstesnė revizija: Matrix LED ir 8″ Android ekranas bazėje pakeisti Bi-LED projektoriumi ir IP67 mini-ekranu, bazinė baterija – 7,2 kWh.</p>
+<div class="seg" id="drwSeg"></div><a id="drwLink" target="_blank" rel="noopener noreferrer"><img id="drw" class="img" alt=""></a>
+<div class="grid" style="margin-top:16px"><div><img class="img" src="assets/rear-led.png" alt="Galinis vaizdas su interaktyvia LED juosta"><p class="small">Interaktyvi galinė LED juosta (R148): sekvenciniai posūkiai, adaptyvus stabdymas pagal CAN, IMU ir rekuperaciją, ESS.</p></div>
+<div class="card"><h3>Sport A1 specifikacija</h3><table>
+<tr><th>Variklis</th><td>QS138 70H V3 vidurinis PMSM, nominali ≤14,5 kW (A1)</td></tr><tr><th>Valdiklis</th><td>Fardriver ND72530 FOC, rekuperacija, CAN</td></tr>
+<tr><th>Pavara</th><td>Gates 8MGT 14 mm diržas, 28T / 76T (2,71 : 1)</td></tr><tr><th>Baterija</th><td>72 V 24S LiFePO4 7,2 kWh, CAN BMS, iki 10,8 kWh</td></tr>
+<tr><th>Įkrovimas</th><td>2 kW (Type 2 / buitinis), 10–100 % per ~3,5 val.</td></tr><tr><th>Apšvietimas</th><td>Bi-LED projektorius (serijoje E žyma) + DRL; interaktyvi galinė LED juosta</td></tr>
+<tr><th>Kabina</th><td>IP67 EV mini-ekranas, antivibracinis telefono laikiklis, USB-C PD 45 W + USB-A</td></tr><tr><th>Matmenys</th><td>2 950 × 1 560 × 1 250 mm, ratų bazė 2 150 mm, sausa masė 354 kg</td></tr>
+<tr><th>Sauga</th><td>UNECE R100 (&gt;60 V DC), MSD, IMD, E-Stop, HVIL</td></tr></table></div></div>
+</section>
+
+<section id="draudimas"><h2>Draudimas Lietuvoje ir ES</h2><p class="sub">Orientacinės metinės ribos, ne draudikų pasiūlymai.</p>
+<div class="tw"><table><tr><th>Modelis</th><th>TPVCAPD (privalomas)</th><th>KASKO / vagystė</th><th>GAP ir kita</th><th>B2B nuomos parkai</th></tr>
+<tr><td>1. Zero / Free</td><td>apie 20–45 € (masė &gt;25 kg)</td><td>Vagystės ir žalos (mikrojudumo) apie 150–220 €</td><td>Mikrojudumo vagystės / CA polisas</td><td>300–700 € / vnt.</td></tr>
+<tr><td>2. Eco 45 / City</td><td>apie 35–90 €</td><td>KASKO ir vagystė apie 250–400 €</td><td>Lizingo GAP apie 60–150 €</td><td>300–700 € / vnt.</td></tr>
+<tr><td>3. Urban 80</td><td>apie 80–170 €</td><td>KASKO apie 400–650 €</td><td>GAP lizingui</td><td>Kurortų flotai, 300–700 € / vnt.</td></tr>
+<tr class="hl"><td>4. Sport A1</td><td>apie 100–220 €</td><td>KASKO apie 550–850 €</td><td>GAP lizingui</td><td>300–700 € / vnt.</td></tr>
+<tr><td>5. Apex GT</td><td>apie 150–300 €</td><td>KASKO apie 900–1 300 €</td><td>GAP, bandymų trasų draudimas</td><td>300–700 € / vnt.</td></tr></table></div>
+<ul class="small"><li>KASKO modeliuojamas kaip 3–4,2 % vertės; motociklo TPVCAPD 2026 m. – apie 60–180 € per metus.</li><li>TPVCAPD: Balcia, BTA, Compensa, ERGO, Gjensidige, Lietuvos draudimas; draudimui parduoti reikia tarpininko statuso arba partnerio.</li><li>AI Pilot be vairuotojo privačioje teritorijoje – atskira civilinės atsakomybės sąlyga.</li><li>TPVCAPD galioja visoje ES, bet L5e vairavimo teisės skiriasi pagal šalį.</li></ul>
+</section>
+
+
+</main>
+<footer><div class="ph" style="margin:0 0 14px"><b>DEMO · preliminarūs duomenys.</b> <div class="mb"></div><div class="small">Išankstinės rezervacijos sąlygos, 14 d. atsisakymo teisės išimtis individualiai sukonfigūruotai prekei ir privatumo politika (BDAR) bus paskelbtos prieš pradedant realias rezervacijas.</div></div>Tadpole · Palanga · Inžineriniai įverčiai, ne galutinis pasiūlymas. Vizualizacijos sugeneruotos AI.</footer>
+<div id="gongBar" role="group" aria-label="Gongo garso valdymas">
+<span class="gb-lbl">Gongai</span>
+<button type="button" id="gbPlay" data-audio-ctrl="toggle">Gongų fonas: Sustabdyta</button>
+<button type="button" id="gbMute" data-audio-ctrl="toggle">Nutildyti</button>
+<input type="range" id="gongVol" min="0" max="100" value="60" aria-label="Garsumas">
+<button type="button" id="gbTest" data-audio-ctrl="test">Gongo garsas</button>
+</div>
+<script>
+const RHO=1.2,G=9.81,CRR=0.009,USABLE=0.92,DERATE=0.8,RIDER=85;
+const MODELS=[
+{key:"zero",name:"1. Zero / Free",cls:"EPAC, be teisių",kwTxt:"0,25 / ~0,5",kwNom:0.25,top:25,v:25,batt:1.8,battTxt:"48 V · 1,8 kWh",cdA:0.2,mass:62,eta:0.85,aux:40,retail:4790,licence:"Nereikia (EPAC, pedalais valdomas)",licShort:"Nereikia",licNote:"Pedalų pagalba iki 25 km/h, 250 W. Klasę dėl uždaro kėbulo ir masės reikia raštu patvirtinti su LTSA ir Regitra.",tpv:30,kasko:0.035,std:171,mx:515},
+{key:"eco",name:"2. Eco 45 / City",cls:"L2e-P",kwTxt:"4 / ~7",kwNom:4,top:45,v:45,batt:4.4,battTxt:"51 V LiFePO4 · 4,4 kWh",cdA:0.22,mass:150,eta:0.88,aux:60,retail:8490,licence:"AM (nuo 16 m.) arba B",licShort:"AM / B",licNote:"ES L2e riba: 45 km/h ir 4 kW. B kategorija apima AM visoje ES.",tpv:60,kasko:0.035,std:225,mx:624},
+{key:"urban",name:"3. Urban 80",cls:"L5e-A",kwTxt:"8 / ~14",kwNom:8,top:88,v:80,batt:6.0,battTxt:"72 V LiFePO4 · 6,0 kWh",cdA:0.23,mass:185,eta:0.88,aux:60,retail:11490,licence:"A1 (nuo 16 m.)",licShort:"A1",licNote:"LT: vien B nepakanka, nebent B įgyta iki 2013-01-18 (kodas 79.03) arba yra kodas 100. DE: B su kodu 194; ES, IT, FR: B su sąlygomis.",tpv:125,kasko:0.035,std:148,mx:363},
+{key:"sport",name:"4. Sport A1",cls:"L5e-A, flagmanas",kwTxt:"14,5 / ~22",kwNom:14.5,top:115,v:90,batt:7.2,battTxt:"72 V LiFePO4 · 7,2 kWh",cdA:0.23,mass:200,eta:0.88,aux:60,retail:14500,licence:"A1 (nuo 16 m., ≤15 kW)",licShort:"A1",licNote:"Nominali galia užrakinta ≤14,5 kW (A1 riba 15 kW). LT: B tik su kodu 79.03 arba 100 (kodą 100 dėl triračių pasitikslinti Regitroje raštu). DE kodas 194, ES, IT, FR – B su sąlygomis.",tpv:160,kasko:0.038,std:148,mx:332},
+{key:"apex",name:"5. Apex GT",cls:"L5e-A, >15 kW",kwTxt:"22 / ~38",kwNom:22,top:140,v:100,batt:12.6,battTxt:"96 V · 12,6 kWh",cdA:0.24,mass:235,eta:0.88,aux:60,retail:21900,licence:"A (nuo 21 m., >15 kW)",licShort:"A",licNote:"Triračiams virš 15 kW reikia A kategorijos (nuo 21 m.). DE, IT, ES: B nuo 21 m. tik savo šalyje.",tpv:225,kasko:0.042,std:208,mx:369}];
+const G1="Rida ir baterija",G2="Efektyvumas",G3="Komfortas ir saugumas",G4="Apšvietimas ir išvaizda",G5="Technologijos",G6="Super-opcija";
+const GROUPS=[G1,G2,G3,G4,G5,G6];
+const PACKS={lr:{name:"Long-Range +3,6 kWh",kwh:3.6,mass:26,retail:2190},ur:{name:"Ultra-Range +7,2 kWh",kwh:7.2,mass:51,retail:4190}};
+const OPTS=[
+{id:"solar",g:G1,name:"Solar Canopy Skin + MPPT",retail:1190,mass:4,aux:0,cdf:1},{id:"winter",g:G1,name:"Žieminis baterijos pašildymas",retail:490,mass:1,aux:0,cdf:1},
+{id:"chg",g:G1,name:"3,3 kW Type 2 įkroviklis",retail:790,mass:3,aux:0,cdf:1},{id:"v2l",g:G1,name:"V2L 220 V išėjimas (2 kW)",retail:590,mass:2,aux:0,cdf:1},
+{id:"regen",g:G2,name:"Regen Pro / One-Pedal",retail:420,mass:0.5,aux:0,cdf:1},{id:"eco",g:G2,name:"Eco-Cruise ir Range Optimizer",retail:290,mass:0,aux:0,cdf:1,not:["zero"]},
+{id:"canopy",g:G2,name:"Uždaras stogelis su valytuvu",retail:1490,mass:12,aux:0,cdf:0.95},
+{id:"heat",g:G3,name:"Šildoma sėdynė ir rankenos",retail:390,mass:1,aux:30,cdf:1},{id:"hill",g:G3,name:"Hill-Hold + Reverse",retail:390,mass:1,aux:0,cdf:1,not:["zero"]},
+{id:"cabin",g:G3,name:"Komforto paketas: salono šildytuvas",retail:490,mass:3,aux:150,cdf:1},{id:"shock",g:G3,name:"Reguliuojami dujiniai amortizatoriai",retail:590,mass:1,aux:0,cdf:1},
+{id:"bi",g:G4,name:"Bi-LED Pro žibintas",retail:590,mass:1,aux:10,cdf:1},{id:"matrix",g:G4,name:"Matrix LED ADB paketas",retail:1690,mass:2,aux:25,cdf:1,not:["zero"]},
+{id:"carbon",g:G4,name:"Anglies pluošto išvaizdos ratų gaubtų apdaila",retail:490,mass:0,aux:0,cdf:1},{id:"boot",g:G4,name:"Galinė bagažinė",retail:590,mass:6,aux:0,cdf:1.02},
+{id:"screen",g:G5,name:"8″ Android ekranas + CAN telemetrija",retail:790,mass:1,aux:12,cdf:1},{id:"gps",g:G5,name:"GPS sekiklis + programėlė",retail:349,mass:0,aux:2,cdf:1},
+{id:"cam",g:G5,name:"2 kanalų registratorius + galinė kamera",retail:390,mass:0,aux:8,cdf:1},
+{id:"ai",g:G6,name:"AI Pilot (NVIDIA DGX Spark), Level 4",retail:10900,mass:24,aux:240,cdf:1.06,only:["urban","sport","apex"]}];
+const COLORS=[["white","Perlų balta (standartinė)",0],["graphite","Grafito pilka (standartinė)",0],["baltic","Baltijos mėlyna metalizuota · +690 €",690],["amber","Gintaro oranžinė metalizuota · +690 €",690],["matte","Matinė juoda · +690 €",690]];
+const WEATHER=[["summer","Vasara +20 °C",1,0],["autumn","Ruduo +5 °C",0.9,0],["rain","Lietus",0.93,0.003],["winter","Žiema −10 °C",0.72,0.002]];
+const TERRAIN=[["flat","Lyguma",1],["hills","Kalvota",0.92],["mount","Kalnuota",0.84]];
+const DRW=[["el","Elektros architektūra","assets/Triratis_elektros_architektura.png"],["plan","Važiuoklės planas","assets/Triratis_vaziuokles_planas.png"],["side","Šoninis vaizdas","assets/Triratis_vaziuokles_soninis.png"]];
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," "),eur=n=>fmt(n)+" €",dec=(n,d)=>n.toFixed(d).replace(".",",");
+const byKey=k=>MODELS.find(m=>m.key===k);
+const allowed=(o,k)=>!(o.only&&!o.only.includes(k))&&!(o.not&&o.not.includes(k));
+function rangeAt(m,v,cdA,eK,eM,aux,crr,mult){const vs=v/3.6,mass=m.mass+RIDER+eM;const pw=0.5*RHO*cdA*vs*vs*vs+crr*mass*G*vs;const pb=pw/m.eta+m.aux+aux;const wh=pb/v;return{wh,real:(m.batt+eK)*1000*USABLE/wh*DERATE*mult}}
+function seg(el,opts,val,cb){el.innerHTML="";opts.forEach(([v,l])=>{const b=document.createElement("button");b.textContent=l;if(v===val)b.className="on";b.onclick=()=>cb(v);el.appendChild(b)})}
+function bars(el,items,max,cls){el.innerHTML=items.map(i=>'<div class="bar"><span class="n">'+i[0]+'</span><span class="t"><span class="f '+(cls||"")+'" style="display:block;width:'+(i[1]/max*100)+'%"></span></span><span class="d">'+i[2]+'</span></div>').join("")}
+// lineup
+let cmp="std";
+function drawCmp(){seg($("cmpSeg"),[["std","Rida"],["mx","Max rida"],["kw","Galia"],["v","Greitis"],["price","Kaina"]],cmp,v=>{cmp=v;drawCmp()});
+const it=MODELS.map(m=>cmp==="std"?[m.name,m.std,m.std+" km"]:cmp==="mx"?[m.name,m.mx,m.mx+" km"]:cmp==="kw"?[m.name,m.kwNom,dec(m.kwNom,m.kwNom<1?2:1)+" kW"]:cmp==="v"?[m.name,m.top,m.top+" km/h"]:[m.name,m.retail,eur(m.retail)]);
+bars($("cmpBars"),it,Math.max(...it.map(i=>i[1])))}
+drawCmp();
+$("lineup").innerHTML="<tr><th>Modelis</th><th>Klasė</th><th>Galia, kW</th><th>Maks. greitis</th><th>Baterija</th><th>Rida</th><th>Max rida*</th><th>Kaina su PVM</th><th>Teisės</th></tr>"+MODELS.map(m=>'<tr'+(m.key==="sport"?' class="hl"':'')+'><td>'+m.name+'</td><td>'+m.cls+'</td><td>'+m.kwTxt+'</td><td>'+m.top+' km/h</td><td>'+m.battTxt+'</td><td>'+m.std+' km @ '+m.v+' km/h</td><td>'+m.mx+' km</td><td>'+eur(m.retail)+'</td><td>'+m.licence+'</td></tr>').join("");
+$("lic").innerHTML="<tr><th>Modelis</th><th>Teisės ir pastabos LT / ES</th></tr>"+MODELS.map(m=>"<tr><td>"+m.name+"</td><td><b>"+m.licShort+":</b> "+m.licNote+"</td></tr>").join("");
+// configurator
+const S={model:"sport",color:"white",bat:"none",on:{}};
+$("cfgColor").innerHTML=COLORS.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join("");
+$("cfgColor").onchange=e=>{S.color=e.target.value;cfg()};$("cfgBat").onchange=e=>{S.bat=e.target.value;cfg()};
+$("maxBtn").onclick=()=>{S.bat=S.model==="zero"?"lr":"ur";S.on={regen:1,eco:1,solar:1,canopy:1,winter:1};cfg()};
+$("rstBtn").onclick=()=>{S.bat="none";S.on={};S.color="white";cfg()};
+let CUR=null;function cfg(){const M=byKey(S.model);seg($("cfgModel"),MODELS.map(m=>[m.key,m.name]),S.model,v=>{S.model=v;cfg()});
+if(S.model==="zero"&&S.bat==="ur")S.bat="lr";
+$("cfgBat").innerHTML='<option value="none">Standartinė baterija</option><option value="lr">Long-Range +3,6 kWh · +2 190 €</option>'+(S.model==="zero"?"":'<option value="ur">Ultra-Range +7,2 kWh · +4 190 €</option>');$("cfgBat").value=S.bat;$("cfgColor").value=S.color;
+$("cfgOpts").innerHTML=GROUPS.map(g=>'<div class="card"><h3>'+g+'</h3>'+OPTS.filter(o=>o.g===g).map(o=>{const ok=allowed(o,S.model);return'<label class="opt'+(ok?'':' dis')+'"><input type="checkbox" data-id="'+o.id+'"'+(ok&&S.on[o.id]?' checked':'')+(ok?'':' disabled')+'><span>'+o.name+' · +'+eur(o.retail)+(ok?'':' (netinka šiam modeliui)')+'</span></label>'}).join("")+'</div>').join("");
+document.querySelectorAll("#cfgOpts input").forEach(i=>i.onchange=()=>{S.on[i.dataset.id]=i.checked;cfg()});
+const ch=OPTS.filter(o=>S.on[o.id]&&allowed(o,S.model)),has=id=>ch.some(o=>o.id===id),pack=PACKS[S.bat],col=COLORS.find(c=>c[0]===S.color);
+const optR=ch.reduce((s,o)=>s+o.retail,0)+(pack?pack.retail:0)+col[2],tot=M.retail+optR;
+const eM=ch.reduce((s,o)=>s+o.mass,0)+(pack?pack.mass:0),aux=ch.reduce((s,o)=>s+o.aux,0),cdf=ch.reduce((s,o)=>s*o.cdf,1);
+const rg=has("regen")?(S.model==="zero"||S.model==="eco"?1.1:1.08):1,ec=has("eco")?(S.model==="eco"?1.05:1.08):1;
+const r=rangeAt(M,M.v,M.cdA*cdf,pack?pack.kwh:0,eM,aux,CRR,rg*ec),b=rangeAt(M,M.v,M.cdA,0,0,0,CRR,1);
+const kasko=M.kasko*tot*(has("ai")?1.25:1),ins=M.tpv+kasko,wp=has("solar")?(has("canopy")?200:130):0,sk=d=>dec(wp/1000*d*0.93*1000/r.wh,0);
+CUR={M,col,pack,ch,tot};$("reserveNote").textContent="Šiai konfigūracijai: "+eur(tot)+" su 21 % PVM · 35 % preliminarus avansas "+eur(Math.round(tot*0.35))+" · 65 % likutis pristatant "+eur(tot-Math.round(tot*0.35))+". Internetu nieko nemokama: tai tik išankstinės rezervacijos užklausa.";$("cfgMetrics").innerHTML=[[eur(tot),"Kaina su 21 % PVM · bazė "+eur(M.retail)+" + priedai "+eur(optR)],[Math.round(r.real)+" km","Reali rida @ "+M.v+" km/h · be priedų "+Math.round(b.real)+" km"],[M.licShort,"Reikalingos teisės · "+M.licence],["~"+eur(ins)+" / m.","Orientacinis draudimas · TPVCAPD ~"+eur(M.tpv)+" + KASKO ~"+eur(kasko)]].map(x=>'<div class="m"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>').join("");
+$("cfgProps").innerHTML="<table><tr><th>Sąnaudos</th><td>"+dec(r.wh,1)+" Wh/km, pagalbinė apkrova "+(M.aux+aux)+" W"+(has("ai")?" (įskaitant DGX Spark 240 W)":"")+"</td></tr><tr><th>Masė be vairuotojo</th><td>"+Math.round(M.mass+eM)+" kg</td></tr><tr><th>Saulės papildymas per dieną</th><td>"+(wp?"+"+sk(4.5)+" km vasarą, +"+sk(2.9)+" km metų vidurkis, +"+sk(0.6)+" km žiemą ("+wp+" Wp)":"Solar Canopy Skin nepasirinkta")+"</td></tr><tr><th>Žiema</th><td>"+(has("winter")?"Pašildymas leidžia saugiai krauti LiFePO4 žemiau 0 °C":"Be pašildymo LiFePO4 žemiau 0 °C kraunama ribotai")+"</td></tr></table>";
+$("aiNote").innerHTML=has("ai")?'<div class="note"><b>AI Pilot teisinė pastaba.</b> NVIDIA DGX Spark (GB10 Grace Blackwell, ARM64, ~240 W), dubliuotas steer-by-wire ir brake-by-wire, atskira 12 V MRM baterija, 360° jutikliai. Be vairuotojo (L4) dabar – tik privačiose uždarose teritorijose (kurortai, kampusai, pramonės parkai, bandymų trasos, R&amp;D). Reg. (ES) 2022/1426 (ADS) taikomas tik M ir N kategorijoms, ne L — todėl viešuose keliuose veikia tik L2 ADAS su prižiūrinčiu vairuotoju, o L4 režimas turi būti užrakintas nuo viešųjų kelių ir testuojamas tik uždarose teritorijose su atskiru bandymų draudimu.</div>':""}
+cfg();
+// range calc
+const R={model:"sport",bat:"none",v:90,cda:0.23,w:"summer",t:"flat"};
+$("rModel").innerHTML=MODELS.map(m=>'<option value="'+m.key+'">'+m.name+'</option>').join("");$("rModel").value="sport";
+$("rModel").onchange=e=>{R.model=e.target.value;const m=byKey(R.model);R.cda=m.cdA;R.v=Math.min(110,m.v);rc()};$("rBat").onchange=e=>{R.bat=e.target.value;rc()};
+$("rV").oninput=e=>{R.v=+e.target.value;rc()};$("rC").oninput=e=>{R.cda=+e.target.value;rc()};
+function rc(){const M=byKey(R.model);if(R.model==="zero"&&R.bat==="ur")R.bat="lr";
+$("rBat").innerHTML='<option value="none">Standartinė ('+M.battTxt+')</option><option value="lr">+3,6 kWh Long-Range</option>'+(R.model==="zero"?"":'<option value="ur">+7,2 kWh Ultra-Range</option>');$("rBat").value=R.bat;
+const maxV=Math.min(110,M.top),minV=Math.min(25,maxV);R.v=Math.max(minV,Math.min(R.v,maxV));$("rV").min=minV;$("rV").max=maxV;$("rV").value=R.v;$("rC").value=R.cda;
+$("vLbl").textContent="Kreiserinis greitis: "+R.v+" km/h"+(M.top<110?" (šio modelio maks. "+M.top+" km/h)":"");$("cLbl").textContent="Aerodinamika Cd·A: "+dec(R.cda,2)+" m² (dengti ratai, tikslas 0,22–0,26)";
+seg($("rW"),WEATHER.map(w=>[w[0],w[1]]),R.w,v=>{R.w=v;rc()});seg($("rT"),TERRAIN.map(t=>[t[0],t[1]]),R.t,v=>{R.t=v;rc()});
+const W=WEATHER.find(w=>w[0]===R.w),T=TERRAIN.find(t=>t[0]===R.t),p=PACKS[R.bat],eK=p?p.kwh:0,eM=p?p.mass:0,mult=W[2]*T[2],crr=CRR+W[3];
+const f=(v,c)=>rangeAt(M,v,c,eK,eM,0,crr,mult);const a=f(R.v,R.cda),o=f(R.v,0.8);
+$("rTxt").textContent=M.name+" esant "+R.v+" km/h nuvažiuoja apie "+Math.round(a.real)+" km ("+dec(a.wh,1)+" Wh/km). Tas pats triratis be aerodinaminio kėbulo ir dengtų ratų (Cd·A 0,80) nuvažiuotų tik apie "+Math.round(o.real)+" km.";
+const sp=[];for(let s=minV;s<=maxV;s+=5)sp.push(s);if(sp[sp.length-1]!==maxV)sp.push(maxV);
+const A=sp.map(s=>f(s,R.cda).real),O=sp.map(s=>f(s,0.8).real),mx=Math.ceil(Math.max(...A)/50)*50;
+const X=i=>50+i*(730/Math.max(1,sp.length-1)),Y=val=>270-val/mx*250;const path=arr=>arr.map((val,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(val).toFixed(1)).join(" ");
+let s='';for(let k=0;k<=4;k++){const val=mx*k/4;s+='<line x1="50" x2="780" y1="'+Y(val)+'" y2="'+Y(val)+'" stroke="#2a313b"/><text x="44" y="'+(Y(val)+4)+'" text-anchor="end">'+Math.round(val)+'</text>'}
+sp.forEach((v,i)=>{if(i%Math.ceil(sp.length/8)===0||i===sp.length-1)s+='<text x="'+X(i)+'" y="290" text-anchor="middle">'+v+' km/h</text>'});
+const ci=sp.indexOf(sp.reduce((b,v)=>Math.abs(v-R.v)<Math.abs(b-R.v)?v:b,sp[0]));
+s+='<path d="'+path(O)+'" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 5"/><path d="'+path(A)+'" fill="none" stroke="#3b82f6" stroke-width="3"/><circle cx="'+X(ci)+'" cy="'+Y(A[ci])+'" r="5" fill="#3b82f6"/>';
+$("chart").innerHTML=s}
+rc();
+let dw="el";function drw(){seg($("drwSeg"),DRW.map(d=>[d[0],d[1]]),dw,v=>{dw=v;drw()});const d=DRW.find(x=>x[0]===dw);$("drw").src=d[2];$("drw").alt=d[1];$("drwLink").href=d[2]}drw();
+
+// ===== krepšelis ir išankstinė rezervacija (demo, nieko nesiunčiama) =====
+const MB=[["Pardavėjas","Mažoji bendrija (MB) – pavadinimas bus patvirtintas po prekės ženklo pasirinkimo"],["Įmonės kodas","Bus įrašytas po MB įregistravimo"],["PVM mokėtojo kodas","Bus įrašytas po PVM registracijos"],["Buveinės adresas","Bus patvirtintas"],["Kontaktinis el. paštas","Bus patvirtintas (prekės ženklo domene)"]];
+document.querySelectorAll(".mb").forEach(e=>{e.innerHTML="<table>"+MB.map(r=>"<tr><th>"+r[0]+"</th><td>"+r[1]+"</td></tr>").join("")+"</table>"});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let CART=[],UID=1,RECEIPT=null;
+const dep=t=>Math.round(t*0.35);
+function addToCart(){const c=CUR;const t=c.tot;CART.push({uid:UID++,model:c.M.name,color:c.col[1].split(" · ")[0],pack:c.pack?c.pack.name:"Standartinė baterija ("+c.M.battTxt+")",addons:c.ch.map(o=>o.name),total:t,deposit:dep(t),balance:t-dep(t)});RECEIPT=null;
+const m=$("addedMsg");m.style.display="block";m.textContent="Pridėta į krepšelį: "+c.M.name+" už "+eur(t)+". Krepšelyje konfigūracijų: "+CART.length+". Peržiūra ir rezervacijos forma – skyriuje „Krepšelis ir išankstinė rezervacija“.";renderCart()}
+function valid(){const name=$("fName").value.trim().length>=2,mail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("fEmail").value.trim()),g=$("cGdpr").checked,tm=$("cTerms").checked;
+const miss=[];if(!CART.length)miss.push("krepšelis tuščias");if(!name)miss.push("vardas ir pavardė");if(!mail)miss.push("galiojantis el. paštas");if(!g)miss.push("BDAR / privatumo sutikimas");if(!tm)miss.push("sutikimas su rezervacijos sąlygomis ir 14 d. išimtimi");
+return{ok:!miss.length,miss}}
+function updSubmit(){const v=valid();$("submitBtn").disabled=!v.ok;$("missing").textContent=v.ok?"":"Dar reikia: "+v.miss.join(", ")+"."}
+function renderCart(){const n=CART.length;$("navCnt").textContent=n?"("+n+")":"";
+const tot=CART.reduce((s,c)=>s+c.total,0),dp=CART.reduce((s,c)=>s+c.deposit,0);
+$("cartBox").innerHTML=n?'<div class="tw"><table><tr><th>#</th><th>Konfigūracija</th><th class="r">Kaina su 21 % PVM</th><th class="r">35 % avansas</th><th class="r">65 % likutis</th><th></th></tr>'+CART.map((c,i)=>"<tr><td>"+(i+1)+"</td><td>"+esc(c.model)+" · "+esc(c.color)+" · "+esc(c.pack)+" · "+(c.addons.length?"priedai: "+esc(c.addons.join(", ")):"be papildomų priedų")+'</td><td class="r">'+eur(c.total)+'</td><td class="r">'+eur(c.deposit)+'</td><td class="r">'+eur(c.balance)+'</td><td>'+(RECEIPT?"":'<button class="btn q rm" data-rm="'+c.uid+'">Pašalinti</button>')+"</td></tr>").join("")+'</table></div><div class="metrics"><div class="m"><div class="v" id="cartN">'+n+'</div><div class="l">Konfigūracijų krepšelyje</div></div><div class="m"><div class="v" id="cartTot">'+eur(tot)+'</div><div class="l">Bendra suma su 21 % PVM</div></div><div class="m"><div class="v" id="cartDep">'+eur(dp)+'</div><div class="l">Preliminarus 35 % avansas (mokamas tik po sutarties ir gamybos patvirtinimo)</div></div><div class="m"><div class="v" id="cartBal">'+eur(tot-dp)+'</div><div class="l">65 % likutis pristatant</div></div></div>':'<div class="demo"><b>Krepšelis tuščias.</b> Sukonfigūruok triratį aukščiau ir spausk „Pridėti į krepšelį / Rezervuoti“. Galima pridėti kelias konfigūracijas.</div>';
+document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{CART=CART.filter(c=>c.uid!==+b.dataset.rm);renderCart()});
+$("formBox").style.display=RECEIPT?"none":"block";updSubmit();
+$("receipt").innerHTML=RECEIPT?'<div class="ok"><h3 style="margin-top:0">Rezervacijos santrauka</h3><div class="demo"><b>Vietinė demo peržiūra.</b> Rezervacija nepateikta: niekas nesiųsta į išorinį serverį ir nesaugoma. Tikra rezervacija veiks, kai bus patvirtinti MB ir prekės ženklas. Numeris žemiau – tik vietinis demo numeris.</div><table><tr><th>Demo rezervacijos nr.</th><td id="rRef">'+esc(RECEIPT.ref)+'</td></tr><tr><th>Sugeneruota</th><td>'+esc(RECEIPT.at)+' (vietinis laikas)</td></tr><tr><th>Klientas</th><td>'+esc(RECEIPT.name)+" · "+esc(RECEIPT.email)+(RECEIPT.phone?" · "+esc(RECEIPT.phone):"")+(RECEIPT.city?" · "+esc(RECEIPT.city):"")+'</td></tr><tr><th>Konfigūracijų</th><td>'+RECEIPT.items+'</td></tr><tr><th>Bendra suma su 21 % PVM</th><td>'+eur(RECEIPT.total)+'</td></tr><tr><th>Preliminarus 35 % avansas</th><td>'+eur(RECEIPT.deposit)+' – mokamas tik po sutarties pasirašymo ir gamybos patvirtinimo</td></tr><tr><th>65 % likutis</th><td>'+eur(RECEIPT.balance)+' – pristatant</td></tr>'+(RECEIPT.note?"<tr><th>Komentaras</th><td>"+esc(RECEIPT.note)+"</td></tr>":"")+'</table><p><button class="btn" id="newRes">Nauja rezervacija</button></p></div>':"";
+if(RECEIPT)$("newRes").onclick=()=>{CART=[];RECEIPT=null;["fName","fEmail","fPhone","fCity","fNote"].forEach(i=>$(i).value="");$("cGdpr").checked=false;$("cTerms").checked=false;$("addedMsg").style.display="none";renderCart()}}
+function resToken(){const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";let out="";try{const c=window.crypto||window.msCrypto;if(c&&c.getRandomValues){const buf=new Uint32Array(4);c.getRandomValues(buf);for(let i=0;i<4;i++)out+=A[buf[i]%A.length];return out}}catch(e){}
+for(let i=0;i<4;i++)out+=A[Math.floor(Math.random()*A.length)];return out}
+function submitRes(){const v=valid();if(!v.ok){updSubmit();return}const d=new Date(),p=n=>String(n).padStart(2,"0");
+const tot=CART.reduce((s,c)=>s+c.total,0),dp=CART.reduce((s,c)=>s+c.deposit,0);
+RECEIPT={ref:"TDP-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+resToken(),name:$("fName").value.trim(),email:$("fEmail").value.trim(),phone:$("fPhone").value.trim(),city:$("fCity").value.trim(),note:$("fNote").value.trim(),items:CART.length,total:tot,deposit:dp,balance:tot-dp,at:d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())};renderCart()}
+$("reserveBtn").onclick=addToCart;$("submitBtn").onclick=submitRes;
+["fName","fEmail"].forEach(i=>$(i).oninput=updSubmit);["cGdpr","cTerms"].forEach(i=>$(i).onchange=updSubmit);
+renderCart();
+</script>
+<script>
+(function (g) {
+  if (g.__tdpGong) return;
+  var Ctor = g.AudioContext || g.webkitAudioContext;
+  var st = { supported: !!Ctor, ctx: null, master: null, comp: null, conv: null, wet: null, drone: null, muted: false, volume: 0.6, ambient: false, attempted: false, clickCount: 0, nextAt: 0, timer: null, lastFreq: 0, strikes: 0, clicks: 0 };
+  var RATIOS = [1.0, 1.41, 1.78, 2.23, 2.76, 3.42, 4.19];
+  var LEVELS = [1.0, 0.62, 0.5, 0.38, 0.28, 0.2, 0.14];
+  var AMBIENT = [73.42, 110.0, 82.41, 98.0, 73.42, 146.83, 82.41, 110.0]; // D2 A2 E2 G2 D2 D3 E2 A2
+  var CLICK = [293.66, 329.63, 392.0, 440.0, 493.88, 587.33]; // D4 E4 G4 A4 B4 D5
+  var listeners = [];
+
+  function ensure() {
+    if (!Ctor) return null;
+    if (st.ctx) { if (st.ctx.state === "suspended" && st.ctx.resume) st.ctx.resume(); return st.ctx; }
+    var ctx = new Ctor();
+    st.ctx = ctx;
+    st.comp = ctx.createDynamicsCompressor();
+    st.comp.threshold.value = -16; st.comp.knee.value = 18; st.comp.ratio.value = 5; st.comp.attack.value = 0.004; st.comp.release.value = 0.3;
+    st.master = ctx.createGain();
+    st.master.gain.value = st.muted ? 0 : st.volume;
+    st.comp.connect(st.master); st.master.connect(ctx.destination);
+    // Procedural temple/hall impulse response: decaying, progressively darker stereo noise
+    var secs = 3.6, n = Math.floor(ctx.sampleRate * secs);
+    var ir = ctx.createBuffer(2, n, ctx.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = ir.getChannelData(ch), lp = 0;
+      for (var i = 0; i < n; i++) {
+        var t = i / n;
+        var a = 0.06 + 0.5 * t;
+        lp += a * ((Math.random() * 2 - 1) - lp);
+        var pre = i < ctx.sampleRate * 0.012 ? 0.15 : 1;
+        d[i] = lp * Math.pow(1 - t, 2.3) * pre;
+      }
+    }
+    st.conv = ctx.createConvolver(); st.conv.buffer = ir;
+    st.wet = ctx.createGain(); st.wet.gain.value = 0.55;
+    st.conv.connect(st.wet); st.wet.connect(st.comp);
+    // Stereo ping-pong-ish delay
+    var dl = ctx.createDelay(1.0), dr = ctx.createDelay(1.0);
+    dl.delayTime.value = 0.29; dr.delayTime.value = 0.43;
+    var fb = ctx.createGain(); fb.gain.value = 0.32;
+    var dmp = ctx.createBiquadFilter(); dmp.type = "lowpass"; dmp.frequency.value = 1900;
+    var dOut = ctx.createGain(); dOut.gain.value = 0.35;
+    st.delayIn = ctx.createGain();
+    st.delayIn.connect(dl); dl.connect(dmp); dmp.connect(dr); dr.connect(fb); fb.connect(dl);
+    dl.connect(dOut); dr.connect(dOut);
+    if (ctx.createStereoPanner) { var p1 = ctx.createStereoPanner(); p1.pan.value = -0.55; var p2 = ctx.createStereoPanner(); p2.pan.value = 0.55; dl.disconnect(); dr.disconnect(dOut); dl.connect(p1); p1.connect(dOut); dr.connect(p2); p2.connect(dOut); }
+    dOut.connect(st.comp); dOut.connect(st.conv);
+    if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+    return ctx;
+  }
+
+  function bus(send) {
+    var ctx = st.ctx;
+    var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.7;
+    lp.connect(st.comp);
+    var s = ctx.createGain(); s.gain.value = send; lp.connect(s); s.connect(st.conv);
+    var dd = ctx.createGain(); dd.gain.value = 0.6; lp.connect(dd); dd.connect(st.delayIn);
+    return lp;
+  }
+
+  function env(p, t0, peak, atk, hold, dec) {
+    p.setValueAtTime(0.0001, t0);
+    p.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t0 + atk);
+    if (hold > 0) p.setValueAtTime(Math.max(peak, 0.0002), t0 + atk + hold);
+    p.exponentialRampToValueAtTime(0.0001, t0 + atk + hold + dec);
+  }
+
+  function noise(ctx, dur) {
+    var n = Math.floor(ctx.sampleRate * dur);
+    var b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    var src = ctx.createBufferSource(); src.buffer = b; return src;
+  }
+
+  // kind: "amb" (slow swell), "click" (short chime), "test"
+  function strike(freq, kind, level) {
+    var ctx = ensure(); if (!ctx) return;
+    st.strikes++;
+    var t0 = ctx.currentTime + 0.01;
+    var amb = kind === "amb";
+    var click = kind === "click";
+    var decay = click ? 1.9 : amb ? 8.5 : 6.0;
+    var atk = amb ? 1.1 : 0.006;
+    var out = bus(amb ? 1.0 : 0.8);
+    out.frequency.setValueAtTime(click ? 5200 : 3200, t0);
+    out.frequency.exponentialRampToValueAtTime(click ? 1100 : 520, t0 + decay * 0.8);
+    var panNode = null;
+    if (ctx.createStereoPanner) { panNode = ctx.createStereoPanner(); panNode.pan.value = click ? (st.clicks % 2 ? 0.18 : -0.18) : (Math.random() - 0.5) * 0.5; }
+    var mix = ctx.createGain(); mix.gain.value = level;
+    if (panNode) { mix.connect(panNode); panNode.connect(out); } else { mix.connect(out); }
+
+    for (var k = 0; k < RATIOS.length; k++) {
+      var f = freq * RATIOS[k];
+      if (f > 9000) continue;
+      var bloom = amb && k >= 3;
+      var pk = LEVELS[k] * (click && k >= 4 ? 0.8 : 1);
+      var pDec = decay * (1 - k * 0.11);
+      var dets = k === 0 ? [-0.6, 0.6] : [-1.4 - k * 0.3, 1.4 + k * 0.3];
+      for (var j = 0; j < 2; j++) {
+        var o = ctx.createOscillator(); o.type = k >= 5 ? "triangle" : "sine";
+        o.frequency.value = f;
+        o.detune.value = dets[j];
+        var gn = ctx.createGain();
+        var start = t0 + (bloom ? 0.25 + k * 0.12 : 0);
+        var a = bloom ? 0.9 + k * 0.15 : atk;
+        env(gn.gain, start, pk * 0.5, a, 0, Math.max(0.5, pDec));
+        o.connect(gn); gn.connect(mix);
+        o.start(start); o.stop(start + a + pDec + 0.2);
+      }
+    }
+    // Mallet transient: short band-passed noise + warm low thump
+    var ns = noise(ctx, 0.08);
+    var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = Math.min(freq * 6, 3200); bp.Q.value = 0.9;
+    var ng = ctx.createGain();
+    env(ng.gain, t0, amb ? 0.05 : 0.22, 0.003, 0, amb ? 0.25 : 0.06);
+    ns.connect(bp); bp.connect(ng); ng.connect(mix); ns.start(t0); ns.stop(t0 + 0.09);
+    var th = ctx.createOscillator(); th.type = "sine";
+    th.frequency.setValueAtTime(freq * 0.5 * 1.6, t0); th.frequency.exponentialRampToValueAtTime(freq * 0.5, t0 + 0.12);
+    var tg = ctx.createGain(); env(tg.gain, t0, amb ? 0.18 : 0.3, 0.005, 0, 0.35);
+    th.connect(tg); tg.connect(mix); th.start(t0); th.stop(t0 + 0.45);
+  }
+
+  function startDrone() {
+    var ctx = ensure(); if (!ctx || st.drone) return;
+    var t0 = ctx.currentTime;
+    var gn = ctx.createGain(); gn.gain.setValueAtTime(0.0001, t0); gn.gain.exponentialRampToValueAtTime(0.11, t0 + 4);
+    var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420;
+    var lfo = ctx.createOscillator(); lfo.frequency.value = 0.045;
+    var lg = ctx.createGain(); lg.gain.value = 0.035;
+    lfo.connect(lg); lg.connect(gn.gain); lfo.start();
+    gn.connect(lp); lp.connect(st.comp);
+    var sd = ctx.createGain(); sd.gain.value = 0.9; lp.connect(sd); sd.connect(st.conv);
+    var oscs = [];
+    [[73.42, -3], [73.42, 3], [110.0, 0], [146.83, 1.5]].forEach(function (p, i) {
+      var o = ctx.createOscillator(); o.type = i === 3 ? "triangle" : "sine"; o.frequency.value = p[0]; o.detune.value = p[1];
+      var og = ctx.createGain(); og.gain.value = i === 3 ? 0.18 : i === 2 ? 0.45 : 0.6;
+      o.connect(og); og.connect(gn); o.start(); oscs.push(o);
+    });
+    st.drone = { gn: gn, oscs: oscs, lfo: lfo };
+  }
+  function stopDrone() {
+    if (!st.drone || !st.ctx) return;
+    var d = st.drone, t = st.ctx.currentTime; st.drone = null;
+    d.gn.gain.cancelScheduledValues(t); d.gn.gain.setValueAtTime(Math.max(d.gn.gain.value, 0.0001), t); d.gn.gain.exponentialRampToValueAtTime(0.0001, t + 2.5);
+    d.oscs.concat([d.lfo]).forEach(function (o) { try { o.stop(t + 2.7); } catch (e) {} });
+  }
+  function schedule() {
+    if (!st.ambient) return;
+    var f = AMBIENT[Math.floor(Math.random() * AMBIENT.length)];
+    if (f === st.lastFreq) f = AMBIENT[(AMBIENT.indexOf(f) + 3) % AMBIENT.length];
+    st.lastFreq = f;
+    strike(f, "amb", 0.55 + Math.random() * 0.2);
+    if (Math.random() < 0.35) setTimeout(function () { if (st.ambient) strike(f * 2, "amb", 0.18); }, 1200 + Math.random() * 1500);
+    st.timer = setTimeout(schedule, 7000 + Math.random() * 4000);
+  }
+  function emit() { listeners.forEach(function (fn) { try { fn(api.state()); } catch (e) {} }); }
+  function startAmbient() { if (!ensure()) { emit(); return; } if (st.ambient) return; st.ambient = true; startDrone(); strike(73.42, "amb", 0.6); st.timer = setTimeout(schedule, 4500 + Math.random() * 2000); emit(); }
+  function stopAmbient() { st.ambient = false; if (st.timer) clearTimeout(st.timer); st.timer = null; stopDrone(); emit(); }
+
+  function isInteractive(el) {
+    while (el && el.nodeType === 1) {
+      var tag = el.tagName ? el.tagName.toLowerCase() : "";
+      var role = el.getAttribute ? el.getAttribute("role") : null;
+      if (tag === "button" || tag === "select" || tag === "summary" || role === "button" || role === "tab" || role === "radio" || role === "switch" || role === "option" || role === "menuitem") return el;
+      if (tag === "a" && el.getAttribute("href")) return el;
+      if (tag === "label" && el.querySelector && el.querySelector("input[type=checkbox],input[type=radio]")) return el;
+      if (tag === "input") { var ty = (el.getAttribute("type") || "text").toLowerCase(); if (ty === "checkbox" || ty === "radio" || ty === "button" || ty === "submit") return el; }
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function onPointer(e) {
+    if (!st.attempted) { st.attempted = true; if (!st.muted && !st.ambient) startAmbient(); }
+    var el = isInteractive(e.target);
+    if (el) {
+      if (el.getAttribute && el.getAttribute("data-audio-ctrl") === "toggle") return; // control buttons play their own cue
+      if (el.disabled) return;
+      st.clicks++;
+      var f = CLICK[st.clicks % CLICK.length];
+      strike(f * (0.997 + Math.random() * 0.006), "click", 0.5);
+    }
+    emit();
+  }
+  function applyGain() { if (st.master && st.ctx) { var t = st.ctx.currentTime; st.master.gain.cancelScheduledValues(t); st.master.gain.setTargetAtTime(st.muted ? 0 : st.volume, t, 0.05); } }
+
+  var api = {
+    state: function () { return { supported: st.supported, ambient: st.ambient, muted: st.muted, volume: st.volume, strikes: st.strikes, clicks: st.clicks }; },
+    ensure: ensure,
+    startAmbient: startAmbient,
+    stopAmbient: stopAmbient,
+    toggleAmbient: function () { if (st.ambient) stopAmbient(); else startAmbient(); },
+    setMuted: function (m) { st.muted = !!m; applyGain(); emit(); },
+    toggleMute: function () { st.muted = !st.muted; applyGain(); emit(); },
+    setVolume: function (v) { st.volume = Math.max(0, Math.min(1, v)); applyGain(); emit(); },
+    test: function () { ensure(); strike(110.0, "test", 0.75); },
+    clickChime: function () { st.clicks++; strike(CLICK[st.clicks % CLICK.length], "click", 0.5); },
+    onChange: function (fn) { listeners.push(fn); },
+    ratios: RATIOS.slice()
+  };
+  if (g.document) g.document.addEventListener("pointerdown", onPointer, true);
+  g.__tdpGong = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+// ===== Gongų valdymo juosta =====
+(function(){var A=window.__tdpGong;if(!A)return;var $=function(i){return document.getElementById(i)};
+function upd(){var s=A.state();$("gbPlay").textContent=s.supported?("Gongų fonas: "+(s.ambient?"Groja":"Sustabdyta")):"Gongų fonas: naršyklė nepalaiko";$("gbPlay").className=s.ambient?"on":"";
+$("gbMute").textContent=s.muted?"Įjungti garsą":"Nutildyti";$("gbMute").className=s.muted?"on":"";$("gongVol").value=String(Math.round(s.volume*100))}
+A.onChange(upd);
+$("gbPlay").onclick=function(){A.toggleAmbient();A.clickChime()};
+$("gbMute").onclick=function(){A.toggleMute();if(!A.state().muted)A.clickChime()};
+$("gbTest").onclick=function(){A.test()};
+$("gongVol").oninput=function(e){var v=Number(e.target.value)/100;A.setVolume(v);if(v>0&&A.state().muted)A.setMuted(false)};
+upd();})();
+</script></body></html>
